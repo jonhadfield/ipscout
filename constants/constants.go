@@ -197,8 +197,9 @@ const (
 	DefaultInternetDBOutputPriority = 199
 
 	// Generic per-address metadata that makes no ownership or threat claim.
-	DefaultIPAPIOutputPriority    = 200
-	DefaultIPAPIComOutputPriority = 205
-	DefaultPtrOutputPriority      = 210
-	DefaultIPToASNOutputPriority  = 220
+	DefaultIPAPIOutputPriority       = 200
+	DefaultIPAPIComOutputPriority    = 205
+	DefaultIP2LocationOutputPriority = 206
+	DefaultPtrOutputPriority         = 210
+	DefaultIPToASNOutputPriority     = 220
 )

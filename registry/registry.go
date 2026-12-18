@@ -69,6 +69,7 @@ import (
 	"github.com/jonhadfield/ipscout/providers/internetdb"
 	"github.com/jonhadfield/ipscout/providers/intruder"
 	"github.com/jonhadfield/ipscout/providers/invicti"
+	"github.com/jonhadfield/ipscout/providers/ip2location"
 	"github.com/jonhadfield/ipscout/providers/ipapi"
 	"github.com/jonhadfield/ipscout/providers/ipapicom"
 	"github.com/jonhadfield/ipscout/providers/ipqs"
@@ -471,6 +472,7 @@ func All() []Entry {
 		{Name: googlesc.ProviderName, DisplayName: "Google Special-case Crawlers", Enabled: func(s session.Session) *bool { return s.Providers.GoogleSC.Enabled }, APIKey: noKey, NewClient: googlesc.NewProviderClient, SupportsRating: true, DefaultEnabled: true},
 		{Name: hetzner.ProviderName, DisplayName: "Hetzner", Enabled: func(s session.Session) *bool { return s.Providers.Hetzner.Enabled }, APIKey: noKey, NewClient: hetzner.NewProviderClient, SupportsRating: true, DefaultEnabled: true},
 		{Name: ipapi.ProviderName, DisplayName: "IPAPI", Enabled: func(s session.Session) *bool { return s.Providers.IPAPI.Enabled }, APIKey: func(s session.Session) string { return s.Providers.IPAPI.APIKey }, NewClient: ipapi.NewProviderClient, SupportsRating: true, KeyEnv: "IPAPI_API_KEY", SignupURL: "https://ipapi.co/pricing/"},
+		{Name: ip2location.ProviderName, DisplayName: "IP2Location.io", Enabled: func(s session.Session) *bool { return s.Providers.IP2Location.Enabled }, APIKey: noKey, NewClient: ip2location.NewProviderClient, SupportsRating: true, DefaultEnabled: true},
 		{Name: ipapicom.ProviderName, DisplayName: "ip-api.com", Enabled: func(s session.Session) *bool { return s.Providers.IPAPICom.Enabled }, APIKey: noKey, NewClient: ipapicom.NewProviderClient, SupportsRating: true, DefaultEnabled: true},
 		{Name: internetdb.ProviderName, DisplayName: "InternetDB", Enabled: func(s session.Session) *bool { return s.Providers.InternetDB.Enabled }, APIKey: noKey, NewClient: internetdb.NewProviderClient, SupportsRating: true, DefaultEnabled: true},
 		{Name: ipqs.ProviderName, DisplayName: "IPQualityScore", Enabled: func(s session.Session) *bool { return s.Providers.IPQS.Enabled }, APIKey: func(s session.Session) string { return s.Providers.IPQS.APIKey }, NewClient: ipqs.NewProviderClient, SupportsRating: true, KeyEnv: "IPQS_API_KEY", SignupURL: "https://www.ipqualityscore.com/create-account"},

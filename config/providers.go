@@ -453,6 +453,25 @@ func InitProviders(sess *session.Session, v *viper.Viper) {
 
 	sess.Providers.IPAPICom.ResultCacheTTL = v.GetInt64("providers.ipapicom.result_cache_ttl")
 
+	// IP2Location.io
+	if v.IsSet("providers.ip2location.enabled") {
+		sess.Providers.IP2Location.Enabled = ToPtr(v.GetBool("providers.ip2location.enabled"))
+	}
+
+	if key := v.GetString("providers.ip2location.api_key"); key != "" {
+		sess.Providers.IP2Location.APIKey = key
+	} else if envKey := os.Getenv("IPSCOUT_IP2LOCATION_API_KEY"); envKey != "" {
+		sess.Providers.IP2Location.APIKey = envKey
+	}
+
+	if v.IsSet("providers.ip2location.output_priority") {
+		sess.Providers.IP2Location.OutputPriority = ToPtr(v.GetInt32("providers.ip2location.output_priority"))
+	} else {
+		sess.Providers.IP2Location.OutputPriority = ToPtr(int32(c.DefaultIP2LocationOutputPriority))
+	}
+
+	sess.Providers.IP2Location.ResultCacheTTL = v.GetInt64("providers.ip2location.result_cache_ttl")
+
 	// InternetDB
 	if v.IsSet("providers.internetdb.enabled") {
 		sess.Providers.InternetDB.Enabled = ToPtr(v.GetBool("providers.internetdb.enabled"))
