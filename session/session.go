@@ -288,6 +288,12 @@ type Providers struct {
 		ResultCacheTTL int64  `mapstructure:"result_cache_ttl"`
 		OutputPriority *int32 `mapstructure:"output_priority"`
 	} `mapstructure:"ipapicom"`
+	IP2Location struct {
+		Enabled        *bool  `mapstructure:"enabled"`
+		APIKey         string `mapstructure:"api_key"`
+		OutputPriority *int32 `mapstructure:"output_priority"`
+		ResultCacheTTL int64  `mapstructure:"result_cache_ttl"`
+	} `mapstructure:"ip2location"`
 	InternetDB struct {
 		Enabled        *bool  `mapstructure:"enabled"`
 		ResultCacheTTL int64  `mapstructure:"result_cache_ttl"`
