@@ -18,7 +18,9 @@ import (
 
 const (
 	ProviderName = "applebot"
-	DocTTL       = 24 * time.Hour
+	// Applebot's range list last changed in September 2026, so a daily refetch
+	// is wasted effort.
+	DocTTL = 7 * 24 * time.Hour
 )
 
 type ProviderClient struct {

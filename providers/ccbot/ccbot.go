@@ -18,7 +18,9 @@ import (
 
 const (
 	ProviderName = "ccbot"
-	DocTTL       = 24 * time.Hour
+	// CCBot's range list last changed in August 2026, so a daily refetch is
+	// wasted effort.
+	DocTTL = 7 * 24 * time.Hour
 )
 
 type ProviderClient struct {

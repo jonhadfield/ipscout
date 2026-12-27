@@ -18,7 +18,9 @@ import (
 
 const (
 	ProviderName = "datadog"
-	DocTTL       = 24 * time.Hour
+	// Datadog's IP range document last changed in August 2026, so a daily
+	// refetch is wasted effort.
+	DocTTL = 7 * 24 * time.Hour
 )
 
 type ProviderClient struct {

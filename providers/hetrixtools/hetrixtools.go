@@ -18,7 +18,9 @@ import (
 
 const (
 	ProviderName = "hetrixtools"
-	DocTTL       = 24 * time.Hour
+	// HetrixTools' probe list last changed in May 2026, so a daily refetch
+	// is wasted effort.
+	DocTTL = 7 * 24 * time.Hour
 )
 
 type ProviderClient struct {

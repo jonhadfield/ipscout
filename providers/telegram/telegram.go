@@ -18,7 +18,9 @@ import (
 
 const (
 	ProviderName = "telegram"
-	DocTTL       = 24 * time.Hour
+	// Telegram's CIDR list last changed in October 2021, so a daily refetch
+	// is wasted effort.
+	DocTTL = 7 * 24 * time.Hour
 )
 
 type ProviderClient struct {

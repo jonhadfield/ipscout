@@ -18,7 +18,10 @@ import (
 
 const (
 	ProviderName = "surfshark"
-	DocTTL       = 24 * time.Hour
+	// Surfshark's cluster catalogue is a live API: Last-Modified tracked the
+	// request and the response advertises max-age=900. Fifteen minutes is more
+	// often than an address lookup needs, so an hour, as for Gcore.
+	DocTTL = time.Hour
 )
 
 type ProviderClient struct {

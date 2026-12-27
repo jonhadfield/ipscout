@@ -18,7 +18,9 @@ import (
 
 const (
 	ProviderName = "binarydefense"
-	DocTTL       = 24 * time.Hour
+	// The banlist was last modified about ten hours before review, so a day
+	// is long for a honeypot feed. Twice a day matches the slower threat lists.
+	DocTTL = 12 * time.Hour
 )
 
 type ProviderClient struct {

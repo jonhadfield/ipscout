@@ -18,7 +18,9 @@ import (
 
 const (
 	ProviderName = "cachefly"
-	DocTTL       = 24 * time.Hour
+	// CacheFly's edge list last changed in February 2025 and is served with
+	// max-age=604800, a week.
+	DocTTL = 7 * 24 * time.Hour
 )
 
 type ProviderClient struct {

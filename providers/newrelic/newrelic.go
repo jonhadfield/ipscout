@@ -18,9 +18,10 @@ import (
 
 const (
 	ProviderName = "newrelic"
-	// New Relic's synthetics ranges are static: Last-Modified was 2025-12-11 at
-	// the time of review, over eight months earlier.
-	DocTTL = 7 * 24 * time.Hour
+	// New Relic's synthetics ranges were static for months, then grew from five
+	// locations to twenty. Last-Modified now tracks recent publishes, so a day
+	// rather than the week used while the list sat still.
+	DocTTL = 24 * time.Hour
 	// testDataHost is the host represented by the checked-in test data report.
 	testDataHost = "192.0.2.1"
 )

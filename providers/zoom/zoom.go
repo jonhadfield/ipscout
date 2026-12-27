@@ -18,9 +18,9 @@ import (
 
 const (
 	ProviderName = "zoom"
-	// Zoom's published ranges had last changed two days before review, so the
-	// list does move. A day keeps it current without polling a large static file.
-	DocTTL = 24 * time.Hour
+	// Zoom's published ranges last changed in October 2026, so a daily refetch
+	// is wasted effort.
+	DocTTL = 7 * 24 * time.Hour
 	// testDataHost is the host represented by the checked-in test data report.
 	testDataHost = "192.0.2.1"
 )

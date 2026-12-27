@@ -18,7 +18,9 @@ import (
 
 const (
 	ProviderName = "salesforce"
-	DocTTL       = 24 * time.Hour
+	// Salesforce's IP range document last changed in December 2026, eighteen
+	// days before review, so a week is enough.
+	DocTTL = 7 * 24 * time.Hour
 )
 
 type ProviderClient struct {

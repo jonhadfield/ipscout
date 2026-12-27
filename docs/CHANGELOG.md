@@ -6,6 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) 
 
 ## [Unreleased]
 
+### Changed
+
+- cache TTLs resized from a fresh look at each source: ThreatFox and Surfshark
+  to 1 hour, Binary Defense to 12 hours, New Relic back to a day after the
+  synthetics list grew, and Feodo, Telegram, CacheFly, OneTrust, HetrixTools,
+  Applebot, CCBot, Datadog, Zoom and Salesforce to 7 days where the published
+  lists have sat still for weeks to years
+
 ## [0.20.0] - 2026-11-11
 
 ### Added

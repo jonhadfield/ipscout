@@ -18,7 +18,9 @@ import (
 
 const (
 	ProviderName = "threatfox"
-	DocTTL       = 24 * time.Hour
+	// ThreatFox's recent IOC export regenerates every five minutes. An hour
+	// keeps the list usefully fresh without polling a live feed on every lookup.
+	DocTTL = time.Hour
 )
 
 type ProviderClient struct {

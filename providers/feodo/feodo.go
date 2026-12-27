@@ -18,9 +18,10 @@ import (
 
 const (
 	ProviderName = "feodo"
-	// abuse.ch republishes the list frequently as hosts are taken down and new ones
-	// appear. An hour keeps it current without refetching on every lookup.
-	DocTTL = time.Hour
+	// The Feodo Tracker blocklist last changed on 2026-03-04 and now holds a
+	// handful of addresses after the tracked families were taken down. Hourly
+	// refetching of a frozen list is wasted effort.
+	DocTTL = 7 * 24 * time.Hour
 	// testDataHost is the host represented by the checked-in test data report.
 	testDataHost = "192.0.2.1"
 )

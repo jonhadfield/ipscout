@@ -18,9 +18,9 @@ import (
 
 const (
 	ProviderName = "onetrust"
-	// OneTrust publishes its scanner ranges as a static document with no stated
-	// refresh interval. A day, matching the other range-list providers.
-	DocTTL = 24 * time.Hour
+	// OneTrust's scanner list last changed in February 2025 and is served with
+	// a 45 day max-age, so a daily refetch is wasted effort.
+	DocTTL = 7 * 24 * time.Hour
 	// testDataHost is the host represented by the checked-in test data report.
 	testDataHost = "20.103.218.56"
 )
