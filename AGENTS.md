@@ -105,7 +105,7 @@ Many providers fetch their IP-range data through the `github.com/jonhadfield/ip-
 API keys are managed through environment variables or configuration file:
 
 - Environment variables (no prefix): `ABUSEIPDB_API_KEY`, `CRIMINAL_IP_API_KEY`, `IPAPI_API_KEY`,
-  `IPQS_API_KEY`, `SHODAN_API_KEY`, `VIRUSTOTAL_API_KEY` — read via `readProviderAuthKeys`. Each
+  `IPQS_API_KEY`, `SHODAN_API_KEY`, `THREATFOX_API_KEY`, `VIRUSTOTAL_API_KEY` — read via `readProviderAuthKeys`. Each
   keyed provider's `Enabled()` must also require a non-empty key, because `InitProviders` runs
   after `readProviderAuthKeys` and re-applies `enabled` from config
 - Keyed providers set `KeyEnv` and `SignupURL` in their `registry.All()` entry. `KeyEnv` drives the

@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) 
 
 ## [Unreleased]
 
+## [0.21.0] - 2026-12-27
+
 ### Changed
 
 - cache TTLs resized from a fresh look at each source: ThreatFox and Surfshark
@@ -13,6 +15,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) 
   synthetics list grew, and Feodo, Telegram, CacheFly, OneTrust, HetrixTools,
   Applebot, CCBot, Datadog, Zoom and Salesforce to 7 days where the published
   lists have sat still for weeks to years
+- ThreatFox now uses abuse.ch's authenticated export and needs `THREATFOX_API_KEY`;
+  existing configs are migrated once (`config_version` 2) to disable it when no key is set
+- README source counts now match the 111 registered providers
+- bump `github.com/klauspost/compress` to clear the zstd panic advisory
+- escape variable `url.JoinPath` elements so golangci-lint 2.16 gosec G125 passes
+- bump ip-fetcher to v0.0.52, which fetches ThreatFox with an abuse.ch Auth-Key
 
 ## [0.20.0] - 2026-11-11
 

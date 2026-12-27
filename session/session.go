@@ -385,6 +385,7 @@ type Providers struct {
 	} `mapstructure:"circleci"`
 	ThreatFox struct {
 		Enabled          *bool  `mapstructure:"enabled"`
+		APIKey           string `mapstructure:"api_key"`
 		DocumentCacheTTL int64  `mapstructure:"document_cache_ttl"`
 		URL              string `mapstructure:"url"`
 		OutputPriority   *int32 `mapstructure:"output_priority"`

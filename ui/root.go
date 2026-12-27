@@ -218,4 +218,5 @@ func readProviderAuthKeys(v *viper.Viper) {
 	setProviderAPIKey(v, "ipqs_api_key", &sess.Providers.IPQS.APIKey, &sess.Providers.IPQS.Enabled)
 	setProviderAPIKey(v, "shodan_api_key", &sess.Providers.Shodan.APIKey, &sess.Providers.Shodan.Enabled)
 	setProviderAPIKey(v, "virustotal_api_key", &sess.Providers.VirusTotal.APIKey, &sess.Providers.VirusTotal.Enabled)
+	setProviderAPIKey(v, "threatfox_api_key", &sess.Providers.ThreatFox.APIKey, &sess.Providers.ThreatFox.Enabled)
 }

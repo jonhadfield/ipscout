@@ -430,7 +430,7 @@ func loadResponse(c session.Session) (*HostSearchResult, error) {
 
 	res := &HostSearchResult{}
 
-	urlPath, err := url.JoinPath(APIURL, c.Providers.IPQS.APIKey, c.Host.String())
+	urlPath, err := url.JoinPath(APIURL, url.PathEscape(c.Providers.IPQS.APIKey), url.PathEscape(c.Host.String()))
 	if err != nil {
 		return nil, fmt.Errorf("error joining ipqs url path: %w", err)
 	}

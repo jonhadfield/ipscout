@@ -428,6 +428,15 @@ IP ranges are retrieved from the RIPE stat API and checked for matches against t
 ## ThreatFox
 
 [ThreatFox](https://threatfox.abuse.ch/), from abuse.ch, names addresses hosting malware command and control.
+File exports now need a free Auth-Key from the [abuse.ch Authentication Portal](https://auth.abuse.ch/).
+
+Set environment variable `THREATFOX_API_KEY` with your Auth-Key.
+
+```yaml
+providers:
+  threatfox:
+    enabled: true
+```
 
 ## Vultr
 

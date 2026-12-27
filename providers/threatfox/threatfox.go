@@ -34,8 +34,13 @@ func NewProviderClient(c session.Session) (providers.ProviderClient, error) {
 }
 
 func (c *ProviderClient) Enabled() bool {
-	if c.UseTestData || (c.Providers.ThreatFox.Enabled != nil && *c.Providers.ThreatFox.Enabled) {
+	switch {
+	case c.UseTestData:
 		return true
+	case c.Providers.ThreatFox.Enabled != nil && *c.Providers.ThreatFox.Enabled:
+		if c.Providers.ThreatFox.APIKey != "" {
+			return true
+		}
 	}
 
 	return false
@@ -121,6 +126,7 @@ func unmarshalProviderData(data []byte) (*ipfetcher.Doc, error) {
 func (c *ProviderClient) loadProviderData() error {
 	client := ipfetcher.New()
 	client.Client = c.HTTPClient
+	client.AuthKey = c.Providers.ThreatFox.APIKey
 
 	doc, err := client.Fetch()
 	if err != nil {

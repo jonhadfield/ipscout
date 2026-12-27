@@ -22,6 +22,9 @@ func TestEnabled(t *testing.T) {
 	pc := &ProviderClient{}
 	enabled := true
 	pc.Providers.ThreatFox.Enabled = &enabled
+	require.False(t, pc.Enabled())
+
+	pc.Providers.ThreatFox.APIKey = "test-key"
 	require.True(t, pc.Enabled())
 
 	enabled = false

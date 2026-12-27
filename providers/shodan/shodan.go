@@ -70,7 +70,7 @@ func (c *ProviderClient) Priority() *int32 {
 }
 
 func loadAPIResponse(ctx context.Context, c session.Session, apiKey string) (*HostSearchResult, error) {
-	urlPath, err := url.JoinPath(APIURL, HostIPPath, c.Host.String())
+	urlPath, err := url.JoinPath(APIURL, HostIPPath, url.PathEscape(c.Host.String()))
 	if err != nil {
 		return nil, fmt.Errorf("failed to create shodan api url path: %w", err)
 	}

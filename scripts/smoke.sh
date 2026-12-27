@@ -20,16 +20,16 @@ DIST="${1:-dist}"
 
 # Provider tables a default config renders. This is registry.All() minus the
 # providers the default config leaves disabled because they cannot run without
-# configuration: Azure WAF, which needs Azure resource IDs, and the six that
-# need an API key (AbuseIPDB, Criminal IP, IPAPI, IPQualityScore, Shodan and
-# VirusTotal). So this is expectedProviderCount in registry/registry_test.go
-# minus seven.
+# configuration: Azure WAF, which needs Azure resource IDs, and the seven that
+# need an API key (AbuseIPDB, Criminal IP, IPAPI, IPQualityScore, Shodan,
+# ThreatFox and VirusTotal). So this is expectedProviderCount in
+# registry/registry_test.go minus eight.
 #
 # Asserting the exact number is the point. A provider that stops resolving in
 # the packaged binary still leaves the others rendering, so a "greater than
 # zero" check passes while most of the tool is broken - which is the class of
 # bug this script exists to catch.
-EXPECTED_TABLES=104
+EXPECTED_TABLES=103
 
 fail() {
     echo "smoke: FAIL: $*" >&2

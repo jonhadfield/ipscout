@@ -302,8 +302,9 @@ func EnsureDefaultProvidersInConfig(configPath string) (bool, error) {
 
 // ConfigVersion is the config file schema version this build writes to
 // global.config_version. Version 1 marks a config whose keyed providers have
-// been checked for missing API keys.
-const ConfigVersion = 1
+// been checked for missing API keys. Version 2 repeats that check after
+// ThreatFox started requiring an abuse.ch Auth-Key.
+const ConfigVersion = 2
 
 // DisableKeylessProvidersInConfig is a one-time migration for config files
 // written before global.config_version existed. It sets enabled=false on
@@ -565,7 +566,7 @@ func All() []Entry {
 		{Name: ipsum.ProviderName, DisplayName: "IPsum", Enabled: func(s session.Session) *bool { return s.Providers.IPsum.Enabled }, APIKey: noKey, NewClient: ipsum.NewProviderClient, SupportsRating: true, DefaultEnabled: true},
 		{Name: x4bnet.ProviderName, DisplayName: "X4BNet", Enabled: func(s session.Session) *bool { return s.Providers.X4BNet.Enabled }, APIKey: noKey, NewClient: x4bnet.NewProviderClient, SupportsRating: true, DefaultEnabled: true},
 		{Name: circleci.ProviderName, DisplayName: "CircleCI", Enabled: func(s session.Session) *bool { return s.Providers.CircleCI.Enabled }, APIKey: noKey, NewClient: circleci.NewProviderClient, SupportsRating: true, DefaultEnabled: true},
-		{Name: threatfox.ProviderName, DisplayName: "ThreatFox", Enabled: func(s session.Session) *bool { return s.Providers.ThreatFox.Enabled }, APIKey: noKey, NewClient: threatfox.NewProviderClient, SupportsRating: true, DefaultEnabled: true},
+		{Name: threatfox.ProviderName, DisplayName: "ThreatFox", Enabled: func(s session.Session) *bool { return s.Providers.ThreatFox.Enabled }, APIKey: func(s session.Session) string { return s.Providers.ThreatFox.APIKey }, NewClient: threatfox.NewProviderClient, SupportsRating: true, KeyEnv: "THREATFOX_API_KEY", SignupURL: "https://auth.abuse.ch/"},
 		{Name: salesforce.ProviderName, DisplayName: "Salesforce", Enabled: func(s session.Session) *bool { return s.Providers.Salesforce.Enabled }, APIKey: noKey, NewClient: salesforce.NewProviderClient, SupportsRating: true, DefaultEnabled: true},
 	}
 }

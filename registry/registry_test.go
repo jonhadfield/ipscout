@@ -425,7 +425,7 @@ providers:
 		t.Fatalf("failed to read config: %v", err)
 	}
 
-	if !strings.Contains(string(raw), "config_version: 1") {
+	if !strings.Contains(string(raw), "config_version: 2") {
 		t.Error("config_version was not recorded")
 	}
 

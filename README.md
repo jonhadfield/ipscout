@@ -1,11 +1,11 @@
 # IPScout
 
 IPScout is a command-line tool for security analysts to enrich IP addresses with their origin and threat ratings.
-It queries **103 sources** concurrently — cloud and hosting ranges, CDNs, web crawlers, monitoring probes,
+It queries **111 sources** concurrently — cloud and hosting ranges, CDNs, web crawlers, monitoring probes,
 threat feeds and bogon lists — and reports what each one knows about the host.
 
-**94 of the 103 need no configuration at all.** Six ask for an API key (AbuseIPDB, CriminalIP, IPAPI,
-IPQualityScore, Shodan and VirusTotal); three more (Annotated, Azure WAF and IPURL) are driven from
+**101 of the 111 need no configuration at all.** Seven ask for an API key (AbuseIPDB, CriminalIP, IPAPI,
+IPQualityScore, Shodan, ThreatFox and VirusTotal); three more (Annotated, Azure WAF and IPURL) are driven from
 your own config.
 
 <img src="docs/logo.png" alt="logo" width="200"/>
@@ -31,7 +31,7 @@ your own config.
 
 ## Features
 
-- Query 103 providers concurrently: cloud and hosting ranges, CDNs, crawlers, monitoring probes, threat feeds and bogons
+- Query 111 providers concurrently: cloud and hosting ranges, CDNs, crawlers, monitoring probes, threat feeds and bogons
 - Score a host with `ipscout rate`: per-provider scores, reasons, and a block or allow recommendation, optionally AI-assisted
 - Output as a table, JSON or CSV, in a choice of colour styles
 - Cache provider data locally, with per-provider TTLs sized to how often each source publishes
@@ -167,7 +167,7 @@ Provider data and search results can be cached to reduce API calls and improve p
 | [Telegram](docs/providers.md#telegram) | SaaS | - |
 | [Tenable](docs/providers.md#tenable)                                       | Vulnerability Scanner |     -     |
 | [Tencent Cloud](docs/providers.md#tencent-cloud)                           | Hosting Provider |           -           |
-| [ThreatFox](docs/providers.md#threatfox) | Threat Feed | - |
+| [ThreatFox](docs/providers.md#threatfox) | Threat Feed | Registration required |
 | [Tor Exit Node](docs/providers.md#tor-exit-node)                           |   Anonymiser     |           -           |
 | [updown.io](docs/providers.md#updownio)                                    |    Monitoring    |           -           |
 | [UptimeRobot](docs/providers.md#uptimerobot)                               |    Monitoring    |           -           |
@@ -340,10 +340,10 @@ providers:
 Providers that need no configuration are added to an existing config file, enabled, when a
 new release introduces them. A provider you have disabled is left disabled.
 
-Providers that need an API key (AbuseIPDB, Criminal IP, IPAPI, IPQualityScore, Shodan and
-VirusTotal) are disabled in the default config. To use one, set its API key and set
+Providers that need an API key (AbuseIPDB, Criminal IP, IPAPI, IPQualityScore, Shodan,
+ThreatFox and VirusTotal) are disabled in the default config. To use one, set its API key and set
 `enabled: true`. A keyed provider that is enabled without a key is reported as an error.
-Config files written before `global.config_version` existed are updated once to disable
+Config files written before the current `global.config_version` are updated once to disable
 keyed providers that have no key.
 
 Three more need a clause of their own: [Annotated](docs/providers.md#annotated) (`paths`),
