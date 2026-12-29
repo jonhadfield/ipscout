@@ -66,6 +66,7 @@ const (
 	providerShodan          = "shodan"
 	providerIPAPI           = "ipapi"
 	providerIPAPICom        = "ipapicom"
+	providerIP2Location     = "ip2location"
 	providerInternetDB      = "internetdb"
 	providerIPToASN         = "iptoasn"
 	providerIPURL           = "ipurl"
@@ -180,6 +181,7 @@ var providerIcons = map[string]string{
 	providerShodan:          emojiInvader,
 	providerIPAPI:           emojiGlobe,
 	providerIPAPICom:        emojiGlobe,
+	providerIP2Location:     emojiGlobe,
 	providerInternetDB:      emojiInvader,
 	providerIPToASN:         emojiGlobe,
 	providerIPURL:           emojiGlobe,
@@ -426,6 +428,8 @@ func addActiveIndicatorToTable(table *tview.Table, providerName string) {
 			newText = strings.Replace(currentText, " IPAPI", " ▶ IPAPI", 1)
 		case providerIPAPICom:
 			newText = strings.Replace(currentText, " ip-api.com", " ▶ ip-api.com", 1)
+		case providerIP2Location:
+			newText = strings.Replace(currentText, " IP2Location.io", " ▶ IP2Location.io", 1)
 		case providerInternetDB:
 			newText = strings.Replace(currentText, " InternetDB", " ▶ InternetDB", 1)
 		case providerIPToASN:
@@ -702,6 +706,7 @@ func OpenUI(logLevel string) error {
 		providerShodan:          fetchShodan,
 		providerIPAPI:           fetchIPAPI,
 		providerIPAPICom:        fetchIPAPICom,
+		providerIP2Location:     fetchIP2Location,
 		providerInternetDB:      fetchInternetDB,
 		providerIPToASN:         fetchIPToASN,
 		providerIPURL:           fetchIPURL,
@@ -813,7 +818,7 @@ func OpenUI(logLevel string) error {
 	// credentials to return anything, so it is driven from the CLI only. Its
 	// icon, fetch and active-indicator entries are kept so it can be listed
 	// here without further wiring.
-	providers := []string{providerPTR, providerAnnotated, providerShodan, providerInternetDB, providerIPAPI, providerIPAPICom, providerIPToASN, providerIPURL, providerGooglebot, providerHetzner, providerIPQS, providerAbuseIPDB, providerAlibaba, providerVirusTotal, providerAWS, providerAzure, providerBingbot, providerContabo, providerCriminalIP, providerDigitalOcean, providerFlyio, providerGCP, providerGoogle, providerGoogleSC, providerIBMCloud, providerICloudPR, providerLeaseweb, providerLinode, providerM247, providerOpenAI, providerOVH, providerRender, providerScaleway, providerTencent, providerVultr, providerZscaler, providerAkamai, providerAtlassian, providerBunny, providerCDN77, providerCloudflare, providerDatadog, providerFastly, providerGitHub, providerGoogleUTF, providerGoogleUTA, providerGoogleUTFG, providerImperva, providerOCI, providerStripe, providerAhrefs, providerApplebot, providerDuckDuckBot, providerPerplexity, providerAnthropic, providerBlocklistDE, providerCymru, providerGreenSnow, providerBetterStack, providerCheckly, providerGcore, providerNewRelic, providerPingdom, providerStatusCake, providerZoom, providerCINSScore, providerDShield, providerEmergingThreats, providerSpamhaus, providerUptimeRobot, providerFeodo, providerTor, providerM365, providerOkta, providerGrafana, providerSentry, providerSite24x7, providerUpdown, providerUptrends, providerDetectify, providerOneTrust, providerTenable, providerAmazonbot, providerCacheFly, providerCCBot, providerGitLab, providerHuawei, providerIntercom, providerMullvad, providerHetrixTools, providerNodePing, providerQualys, providerOhDear, providerRapid7, providerIntruder, providerInvicti, providerXpanse, providerSalesforce, providerASNDrop, providerAirVPN, providerIVPN, providerSurfshark, providerQuicCloud, providerStopForumSpam, providerBinaryDefense, providerTelegram, providerIPsum, providerX4BNet, providerCircleCI, providerThreatFox}
+	providers := []string{providerPTR, providerAnnotated, providerShodan, providerInternetDB, providerIPAPI, providerIPAPICom, providerIP2Location, providerIPToASN, providerIPURL, providerGooglebot, providerHetzner, providerIPQS, providerAbuseIPDB, providerAlibaba, providerVirusTotal, providerAWS, providerAzure, providerBingbot, providerContabo, providerCriminalIP, providerDigitalOcean, providerFlyio, providerGCP, providerGoogle, providerGoogleSC, providerIBMCloud, providerICloudPR, providerLeaseweb, providerLinode, providerM247, providerOpenAI, providerOVH, providerRender, providerScaleway, providerTencent, providerVultr, providerZscaler, providerAkamai, providerAtlassian, providerBunny, providerCDN77, providerCloudflare, providerDatadog, providerFastly, providerGitHub, providerGoogleUTF, providerGoogleUTA, providerGoogleUTFG, providerImperva, providerOCI, providerStripe, providerAhrefs, providerApplebot, providerDuckDuckBot, providerPerplexity, providerAnthropic, providerBlocklistDE, providerCymru, providerGreenSnow, providerBetterStack, providerCheckly, providerGcore, providerNewRelic, providerPingdom, providerStatusCake, providerZoom, providerCINSScore, providerDShield, providerEmergingThreats, providerSpamhaus, providerUptimeRobot, providerFeodo, providerTor, providerM365, providerOkta, providerGrafana, providerSentry, providerSite24x7, providerUpdown, providerUptrends, providerDetectify, providerOneTrust, providerTenable, providerAmazonbot, providerCacheFly, providerCCBot, providerGitLab, providerHuawei, providerIntercom, providerMullvad, providerHetrixTools, providerNodePing, providerQualys, providerOhDear, providerRapid7, providerIntruder, providerInvicti, providerXpanse, providerSalesforce, providerASNDrop, providerAirVPN, providerIVPN, providerSurfshark, providerQuicCloud, providerStopForumSpam, providerBinaryDefense, providerTelegram, providerIPsum, providerX4BNet, providerCircleCI, providerThreatFox}
 
 	providerInfo := make(map[string]providerResult)
 	input := tview.NewInputField()

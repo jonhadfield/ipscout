@@ -58,6 +58,8 @@ providers:
     enabled: false
   ipapicom:
     enabled: true
+  ip2location:
+    enabled: true
   internetdb:
     enabled: true
   ipqs:

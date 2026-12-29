@@ -438,6 +438,12 @@ func readProviderAuthKeys(v *viper.Viper) {
 	setProviderAPIKey(v, "shodan_api_key", &sess.Providers.Shodan.APIKey, &sess.Providers.Shodan.Enabled)
 	setProviderAPIKey(v, "virustotal_api_key", &sess.Providers.VirusTotal.APIKey, &sess.Providers.VirusTotal.Enabled)
 	setProviderAPIKey(v, "threatfox_api_key", &sess.Providers.ThreatFox.APIKey, &sess.Providers.ThreatFox.Enabled)
+
+	// IP2Location.io accepts an optional key and also works without one, so a
+	// missing IP2LOCATION_API_KEY must not disable it
+	if sess.Providers.IP2Location.APIKey == "" {
+		sess.Providers.IP2Location.APIKey = v.GetString("ip2location_api_key")
+	}
 }
 
 // ensureTestDataAvailable makes the providers' test data reachable on disk.

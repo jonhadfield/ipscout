@@ -1,10 +1,10 @@
 # IPScout
 
 IPScout is a command-line tool for security analysts to enrich IP addresses with their origin and threat ratings.
-It queries **111 sources** concurrently — cloud and hosting ranges, CDNs, web crawlers, monitoring probes,
+It queries **112 sources** concurrently — cloud and hosting ranges, CDNs, web crawlers, monitoring probes,
 threat feeds and bogon lists — and reports what each one knows about the host.
 
-**101 of the 111 need no configuration at all.** Seven ask for an API key (AbuseIPDB, CriminalIP, IPAPI,
+**102 of the 112 need no configuration at all.** Seven ask for an API key (AbuseIPDB, CriminalIP, IPAPI,
 IPQualityScore, Shodan, ThreatFox and VirusTotal); three more (Annotated, Azure WAF and IPURL) are driven from
 your own config.
 
@@ -31,7 +31,7 @@ your own config.
 
 ## Features
 
-- Query 111 providers concurrently: cloud and hosting ranges, CDNs, crawlers, monitoring probes, threat feeds and bogons
+- Query 112 providers concurrently: cloud and hosting ranges, CDNs, crawlers, monitoring probes, threat feeds and bogons
 - Score a host with `ipscout rate`: per-provider scores, reasons, and a block or allow recommendation, optionally AI-assisted
 - Output as a table, JSON or CSV, in a choice of colour styles
 - Cache provider data locally, with per-provider TTLs sized to how often each source publishes
@@ -128,6 +128,7 @@ Provider data and search results can be cached to reduce API calls and improve p
 | [Invicti](docs/providers.md#invicti) | Vulnerability Scanner | - |
 | [ip-api.com](docs/providers.md#ip-apicom)                                  |  IP Geolocation  |           -           |
 | [IPAPI](docs/providers.md#ipapi)                                           |  IP Geolocation  | Registration required |
+| [IP2Location.io](docs/providers.md#ip2locationio) | IP Geolocation | - |
 | [IPQualityScore](docs/providers.md#ipqualityscore)                         |  IP Reputation   | Registration required |
 | [IPsum](docs/providers.md#ipsum) | Threat Feed | - |
 | [IPtoASN](docs/providers.md#iptoasn)                                       |     ASN Data     |           -           |

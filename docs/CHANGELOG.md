@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) 
 
 ## [Unreleased]
 
+### Added
+
+- IP2Location.io provider: geolocation, ASN and AS data, and whether the address
+  is a proxy, from the IP2Location.io API. The API key is optional, so the
+  provider is enabled by default and also reads `IP2LOCATION_API_KEY` or
+  `providers.ip2location.api_key` when a key is set
+
 ## [0.21.0] - 2026-12-27
 
 ### Changed
