@@ -30,6 +30,7 @@ type mockTransport struct {
 
 func (m *mockTransport) RoundTrip(req *http.Request) (*http.Response, error) {
 	m.lastURL = req.URL.String()
+
 	return &http.Response{
 		StatusCode: m.status,
 		Body:       io.NopCloser(bytes.NewReader(m.body)),
@@ -41,7 +42,7 @@ func (m *mockTransport) RoundTrip(req *http.Request) (*http.Response, error) {
 func newClient(t *testing.T, useTestData bool, apiKey string, mt *mockTransport) *Client {
 	t.Helper()
 
-	lg := slog.New(slog.NewTextHandler(io.Discard, nil))
+	lg := slog.New(slog.DiscardHandler)
 
 	db, err := cache.Create(lg, filepath.Join(t.TempDir(), ".config", "ipscout"))
 	require.NoError(t, err)
@@ -49,6 +50,7 @@ func newClient(t *testing.T, useTestData bool, apiKey string, mt *mockTransport)
 
 	hc := retryablehttp.NewClient()
 	hc.Logger = nil
+
 	hc.RetryMax = 0
 	if mt != nil {
 		hc.HTTPClient.Transport = mt

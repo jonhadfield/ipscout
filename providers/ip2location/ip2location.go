@@ -213,9 +213,11 @@ func loadResponse(c session.Session) (*HostSearchResult, error) {
 
 	q := u.Query()
 	q.Set("ip", c.Host.String())
+
 	if key := strings.TrimSpace(c.Providers.IP2Location.APIKey); key != "" {
 		q.Set("key", key)
 	}
+
 	u.RawQuery = q.Encode()
 
 	req, err := retryablehttp.NewRequest("GET", u.String(), nil)

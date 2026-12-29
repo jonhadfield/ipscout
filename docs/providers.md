@@ -288,6 +288,23 @@ providers:
     enabled: false
 ```
 
+## IP2Location.io
+
+Query the [IP2Location.io](https://www.ip2location.io/) API for geolocation, ASN and AS data, and
+whether the address is a proxy. The API key is optional. Without a key, lookups are limited to
+1,000 queries per day. A free API key raises this to 50,000 queries per month. On the free and
+keyless tiers, the proxy flag covers public proxies, web proxies and Tor exit nodes; VPN
+detection requires a paid plan. Free and keyless use requires attribution to IP2Location.io.
+
+To use a key, set environment variable `IP2LOCATION_API_KEY`, or `api_key` in the provider's
+config. The provider is enabled by default and runs without a key:
+
+```yaml
+providers:
+  ip2location:
+    enabled: true
+```
+
 ## IPQualityScore
 
 Query the [IPQualityScore](https://www.ipqualityscore.com/documentation/proxy-detection-api/overview) API for host reputation data.
